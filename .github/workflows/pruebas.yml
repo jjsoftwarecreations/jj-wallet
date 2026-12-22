@@ -1,0 +1,50 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+          cache: true
+      - run: flutter config --no-analytics
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Sin código de red
+        run: dart run tool/verificar_sin_red.dart
+      - name: Paquete portable
+        run: powershell -ExecutionPolicy Bypass -File tool\empaquetar_windows.ps1
+      - name: Copia de demostración, con datos inventados
+        shell: pwsh
+        run: |
+          $origen = Get-ChildItem dist -Directory | Select-Object -First 1
+          Copy-Item $origen.FullName demo\JJ_Wallet_demo -Recurse
+          flutter test tool/demo/crear_demo_test.dart "--dart-define=DESTINO=$PWD\demo\JJ_Wallet_demo\datos"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: JJ_Wallet
+          path: dist/*/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: JJ_Wallet_demo
+          path: demo/
+      - name: Capturas de las pantallas
+        continue-on-error: true
+        shell: pwsh
+        run: flutter test tool/demo/recorrido_test.dart "--dart-define=SALIDA=$PWD\capturas"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: capturas/
+          if-no-files-found: ignore
