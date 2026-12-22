@@ -1,0 +1,9 @@
+{
+  "monto": "30000.00",
+  "tasaAnual": "9.5",
+  "plazoMeses": 72,
+  "fechaDesembolso": "2025-03-10",
+  "fechaPrimeraCuota": "2025-04-10",
+  "convencion": "mensual_30_360",
+  "segurosPorCuota": "4.50"
+}
