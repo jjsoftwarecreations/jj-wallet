@@ -7,6 +7,10 @@ carpeta con el programa y los datos cifrados, sin instalación, sin cuentas y si
 
 **Portable, encrypted finance app for Windows: loans, credit cards, budgets and dashboards.** [More in English](#in-english)
 
+### [⬇ Descargar la demostración · Download the demo](https://github.com/jjsoftwarecreations/jj-wallet/releases/latest) · [Ver todas las pantallas · All screens](docs/recorrido.md)
+
+![Demostración: el saldo del mes, un registro con el teclado, los gráficos filtrados por categoría, el presupuesto y el préstamo](docs/demo.gif)
+
 Los nombres y las cifras de este repositorio son inventados.
 
 ## Qué hace
@@ -37,9 +41,14 @@ las pruebas de cada uno.
 
 ## Pruébala
 
-En la pestaña **Actions**, la última ejecución de «Pruebas» incluye dos archivos para Windows de
-64 bits: `JJ_Wallet` (vacía, para empezar) y `JJ_Wallet_demo` (con dos años de datos inventados; la
-contraseña está en `LEEME_DEMO.txt`).
+En la [última versión](https://github.com/jjsoftwarecreations/jj-wallet/releases/latest) hay dos archivos para
+Windows 10 u 11 de 64 bits. Se descomprimen en cualquier carpeta y se abre `jj_wallet.exe`:
+
+- `JJ_Wallet_demo` trae dos años de datos inventados. La contraseña está en `LEEME_DEMO.txt`.
+- `JJ_Wallet` viene vacía, para empezar de cero.
+
+Como no está firmada, Windows puede mostrar «Windows protegió su PC»: elige «Más información» y luego
+«Ejecutar de todas formas».
 
 Para compilarla necesitas Windows 10 u 11, Flutter 3.47 o superior y Visual Studio con «Desarrollo
 para el escritorio con C++»:
@@ -84,7 +93,7 @@ dart run tool/verificar_sin_red.dart
 
 Cubren los cálculos con casos resueltos a mano, la base con consultas SQL escritas aparte, el
 cifrado, los respaldos y el uso de las pantallas. Corren en GitHub Actions, en Windows, con cada
-cambio.
+cambio. De cada versión publicada se abre además la demostración, tal como se descarga.
 
 ## In English
 
