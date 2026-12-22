@@ -1,0 +1,8 @@
+# Configuración de las pruebas.
+tags:
+  # Pruebas que miden tiempos (Hito 11: el resumen carga en menos de 300 ms con 10.000
+  # movimientos). Con toda la suite en paralelo, y más con cobertura, las demás pruebas compiten
+  # por la CPU y los tiempos no son representativos. Se corren aparte, solas:
+  #   flutter test --tags rendimiento --run-skipped
+  rendimiento:
+    skip: "Mide tiempos: se corre aparte con flutter test --tags rendimiento --run-skipped"
