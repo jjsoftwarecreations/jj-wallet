@@ -1,0 +1,31 @@
+# Abre en Windows la misma demostración que se descarga la gente.
+name: Prueba del paquete
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Bajar la demostración publicada
+        shell: pwsh
+        run: |
+          gh release download --pattern '*demo*.zip' --output demo.zip
+          Expand-Archive demo.zip -DestinationPath .
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Abrirla y entrar con su contraseña
+        shell: pwsh
+        run: ./tool/demo/abrir.ps1 -Carpeta JJ_Wallet_demo -Capturas capturas
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: capturas
+          path: capturas/
